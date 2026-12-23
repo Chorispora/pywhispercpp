@@ -5,6 +5,7 @@ Helper functions
 """
 
 import contextlib
+import csv
 import logging
 import os
 import sys
@@ -203,7 +204,7 @@ def output_srt(segments: list, output_file_path: str) -> str:
 
 def output_csv(segments: list, output_file_path: str) -> str:
     """
-    Creates a srt file from a list of segments
+    Creates a CSV file from a list of segments
 
     :param segments: list of segments
     :return: path of the file
@@ -215,9 +216,10 @@ def output_csv(segments: list, output_file_path: str) -> str:
 
     absolute_path = Path(output_file_path).absolute()
 
-    with open(absolute_path, 'w') as file:
+    with open(absolute_path, 'w', encoding='utf-8', newline='') as file:
+        writer = csv.writer(file, quoting=csv.QUOTE_NONNUMERIC)
         for seg in segments:
-            file.write(f"{10 * seg.t0}, {10 * seg.t1}, \"{seg.text}\"\n")
+            writer.writerow((10 * seg.t0, 10 * seg.t1, seg.text))
     return absolute_path
 
 
